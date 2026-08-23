@@ -6,6 +6,7 @@ create table users (
   , created_at timestamp not null default now()
   , deleted_at timestamp null
   , constraint user_email_unique unique (email)
+  , constraint user_role_enum check (role in ('ADMIN', 'CUSTOMER'))
 );
 
 create index users_email_idx on users (email);

@@ -14,10 +14,9 @@ public class Main {
 
         var db = new Database(dbConfig);
         var userRepo = new UserRepo(db);
+        var users = userRepo.listUsers(10, 0);
 
-        var users = userRepo.listUsers(2, 2);
         System.out.printf("total = %d\n", users.total());
-
         for (var u : users.data()) {
             System.out.println(u);
         }

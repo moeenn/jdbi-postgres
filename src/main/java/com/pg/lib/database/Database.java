@@ -1,6 +1,5 @@
 package com.pg.lib.database;
 
-import org.jdbi.v3.core.Handle;
 import org.jdbi.v3.core.Jdbi;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -17,11 +16,10 @@ public class Database {
         poolConfig.setMaximumPoolSize(config.poolSize());
 
         var datasource = new HikariDataSource(poolConfig);
-        pool = Jdbi.create(datasource)
-                .installPlugin(new PostgresPlugin());
+        this.pool = Jdbi.create(datasource).installPlugin(new PostgresPlugin());
     }
 
-    public Handle open() {
-        return pool.open();
+    public Jdbi get() {
+        return pool;
     }
 }
