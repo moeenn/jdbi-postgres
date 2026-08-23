@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+application {
+    mainClass = 'com.pg.Main'
+}
+
+repositories {
+    mavenCentral()
+}
+
+jar {
+    archiveVersion =  '0.0.1'
+    archiveBaseName = 'com.pg'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/LICENSE'
+    exclude 'META-INF/NOTICE'
+
+    manifest {
+        attributes['Main-Class'] = 'com.pg.Main'
+    }
+
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
+
+tasks.named('run', JavaExec) {
+    jvmArgs += ['--enable-native-access=ALL-UNNAMED']
+}
+
+testing {
+    suites {
+        test {
+            useJUnitJupiter('6.1.0-M1')
+        }
+    }
+}
+
+dependencies {
+    implementation 'org.jdbi:jdbi3-core:3.54.0'
+    implementation 'org.jdbi:jdbi3-postgres:3.54.0'
+    implementation 'org.postgresql:postgresql:42.7.13'
+    implementation 'org.slf4j:slf4j-simple:2.0.17'
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.0-M1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.0-M1'
+}
